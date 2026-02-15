@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>KR1PTX | ACADEMY</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@500;700;900&display=swap");
+
+      :root {
+        --bg: #030303;
+        --card-bg: #0a0a0a;
+        --panel: #0f0f0f;
+        --border: #2a2a2a;
+        --accent: #ffcc00;
+        --accent-glow: rgba(255, 204, 0, 0.2);
+        --text: #eeeeee;
+        --muted: #888888;
+        --good: #00ff66;
+        --bad: #ff2a2a;
+        --font-main: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --font-display: "Orbitron", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: var(--bg);
+        background-image: radial-gradient(
+            circle at 50% 0%,
+            var(--accent-glow) 0%,
+            transparent 50%
+          ),
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 100% 100%, 40px 40px, 40px 40px;
+        color: var(--text);
+        font-family: var(--font-main);
+      }
+
+      /* HEADER */
+      .system-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: rgba(3, 3, 3, 0.95);
+        border-bottom: 1px solid var(--border);
+        z-index: 9000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        backdrop-filter: blur(10px);
+      }
+      .brand {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .header-logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        border: 1px solid var(--accent);
+      }
+
+      .btn-back {
+        background: transparent;
+        border: 1px solid var(--muted);
+        color: var(--text);
+        padding: 6px 12px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+        border-radius: 4px;
+        text-decoration: none;
+      }
+      .btn-back:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* LAYOUT */
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 90px 20px 40px;
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 300px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        position: sticky;
+        top: 90px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .sb-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        background: #000;
+        font-family: var(--font-display);
+        color: var(--accent);
+        font-size: 14px;
+        text-align: center;
+      }
+      .lesson-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        padding: 15px 20px;
+        color: var(--muted);
+        font-family: var(--font-main);
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .lesson-btn:hover {
+        background: #111;
+        color: #fff;
+      }
+      .lesson-btn.active {
+        background: rgba(255, 204, 0, 0.1);
+        color: var(--accent);
+        border-left: 3px solid var(--accent);
+      }
+
+      /* CONTENT AREA */
+      .content-area {
+        flex: 1;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 40px;
+        min-height: 60vh;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+      .content-area h1 {
+        font-family: var(--font-display);
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #fff;
+      }
+      .content-area h2 {
+        font-family: var(--font-display);
+        font-size: 18px;
+        margin-top: 35px;
+        margin-bottom: 15px;
+        color: var(--accent);
+      }
+      .content-area p {
+        color: #ccc;
+        line-height: 1.7;
+        margin-bottom: 15px;
+        font-size: 15px;
+      }
+      .content-area ul {
+        margin-left: 20px;
+        margin-bottom: 15px;
+        color: #ccc;
+        line-height: 1.7;
+        font-size: 15px;
+      }
+      .content-area li {
+        margin-bottom: 8px;
+      }
+      .content-area strong {
+        color: #fff;
+      }
+
+      .copy-box {
+        background: #000;
+        border: 1px dashed var(--muted);
+        padding: 20px;
+        border-radius: 6px;
+        font-family: var(--font-main);
+        font-size: 14px;
+        color: #eee;
+        margin: 20px 0;
+        position: relative;
+        border-left: 4px solid var(--accent);
+      }
+
+      .pro-tipp {
+        background: rgba(0, 255, 102, 0.05);
+        border: 1px solid rgba(0, 255, 102, 0.2);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 25px 0;
+        border-left: 4px solid var(--good);
+      }
+      .pro-tipp h3 {
+        color: var(--good);
+        font-family: var(--font-display);
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .pro-tipp p {
+        color: #ccc;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .tier-box {
+        background: #111;
+        border: 1px solid var(--border);
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+      }
+      .tier-box.gold {
+        border-color: var(--accent);
+        box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+      }
+      .tier-title {
+        font-family: var(--font-display);
+        font-size: 14px;
+        margin-bottom: 10px;
+        color: #fff;
+      }
+      .tier-percent {
+        font-family: var(--font-mono);
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--accent);
+        margin-bottom: 5px;
+      }
+      .tier-desc {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* QUIZ STYLES */
+      .quiz-question {
+        background: #111;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 25px;
+        margin-bottom: 25px;
+      }
+      .quiz-title {
+        font-family: var(--font-main);
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 20px;
+        color: #fff;
+        line-height: 1.5;
+      }
+      .quiz-option {
+        display: block;
+        background: #000;
+        border: 1px solid var(--border);
+        padding: 15px 20px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 14px;
+        color: #ccc;
+      }
+      .quiz-option:hover {
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .quiz-option input {
+        display: none;
+      }
+      .quiz-option.selected {
+        border-color: var(--accent);
+        background: rgba(255, 204, 0, 0.1);
+        color: #fff;
+        font-weight: 600;
+      }
+      .quiz-option.correct {
+        border-color: var(--good);
+        background: rgba(0, 255, 102, 0.1);
+        color: var(--good);
+      }
+      .quiz-option.wrong {
+        border-color: var(--bad);
+        background: rgba(255, 42, 42, 0.1);
+        color: var(--bad);
+        opacity: 0.5;
+      }
+
+      .btn-evaluate {
+        background: var(--accent);
+        color: #000;
+        border: none;
+        padding: 20px 30px;
+        font-family: var(--font-display);
+        font-weight: 900;
+        cursor: pointer;
+        border-radius: 6px;
+        width: 100%;
+        font-size: 18px;
+        margin-top: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .btn-evaluate:hover {
+        box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .quiz-result-box {
+        display: none;
+        background: #000;
+        border: 2px solid var(--border);
+        padding: 40px;
+        text-align: center;
+        border-radius: 8px;
+        margin-top: 40px;
+      }
+      .result-score {
+        font-family: var(--font-mono);
+        font-size: 48px;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 15px;
+      }
+      .result-title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      /* MOBILE */
+      @media (max-width: 900px) {
+        .wrap {
+          flex-direction: column;
+          padding: 80px 15px 30px;
+        }
+        .sidebar {
+          width: 100%;
+          position: relative;
+          top: 0;
+        }
+        .content-area {
+          padding: 20px;
+        }
+        .content-area h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="system-header">
+      <div class="brand">
+        <img
+          src="https://i.ibb.co/BKf6nnQV/Icon.jpg"
+          class="header-logo"
+          alt="Logo"
+        />
+        KR1PTX <span>ACADEMY</span>
+      </div>
+      <a href="https://kr1ptxpartner.vercel.app" class="btn-back"
+        >ZURÜCK ZUM DASHBOARD</a
+      >
+    </header>
+
+    <div class="wrap">
+      <div class="sidebar">
+        <div class="sb-header">TRAININGS-MODULE</div>
+        <div id="lessonNav"></div>
+      </div>
+
+      <div class="content-area" id="lessonContent"></div>
+    </div>
+
+    <script>
+      // ==========================================
+      // QUIZ DATEN (15 Fragen - Schwerer & Psychologischer)
+      // ==========================================
+      const quizQuestions = [
+        {
+          q: "Was ist der wahre Grund, warum 95% der Retail-Trader ihr Geld verlieren?",
+          options: [
+            "Sie haben zu kleine Portfolios, um Verluste auszusitzen.",
+            "Sie traden blind nach Emotionen und kaufen Ausbrüche, genau dort, wo das Smart Money seine Positionen abstößt.",
+            "Krypto-Börsen wie Binance manipulieren aktiv die Kurse gegen kleine Accounts.",
+            "Sie nutzen nicht genug Indikatoren wie RSI, MACD und Bollinger Bänder gleichzeitig.",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Was bedeutet VSA im Kontext des KR1PTX Systems WIRKLICH?",
+          options: [
+            "Visual Stop Area – Das Erkennen, wo andere Trader ihre Stop-Losses setzen.",
+            "Volume Spread Analysis – Das Lesen der wahren Markt-Intention durch das Verhältnis von Volumen und Preisbewegung.",
+            "Volatility Swing Action – Ein Algorithmus, der starke Kursschwankungen vorhersagt.",
+            "Value System Algorithm – Ein KI-Modell zur Bewertung von Altcoins.",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Ein potenzieller Kunde fragt in einer Telegram-Gruppe: 'Warum bin ich schon wieder ausgestoppt worden, bevor der Coin gepumpt ist?' Was ist hier passiert?",
+          options: [
+            "Der Markt war zu volatil und die Börse hatte Slippage.",
+            "Die Wale haben einen 'Liquidity Sweep' durchgeführt, um Stop-Losses als Kauf-Liquidität für ihre eigenen Long-Positionen zu nutzen.",
+            "Ein Bitcoin-Miner hat in diesem Moment spontan abverkauft.",
+            "Der Trader hatte einfach Pech mit dem Timing.",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Du schreibst einen frustrierten Trader an. Wie beginnst du die Konversation am effektivsten?",
+          options: [
+            "'Hey, ich habe ein Tool, das dir 80% Winrate bringt. Hier ist der Link.'",
+            "'Glaube mir, ich kenne das. KR1PTX hat mir extrem geholfen. Kauf es dir über diesen Link, es kostet nur 30€.'",
+            "'Hey Bro, hab deinen Post gesehen. Brutaler Sweep vorhin bei BTC, oder? Hast du Long oder Short gehandelt?'",
+            "'Hallo, bist du an einem KI-Trading-Bot interessiert, der vollautomatisch für dich Gewinne macht?'",
+          ],
+          ans: 2,
+        },
+        {
+          q: "Ein Lead sagt dir: '30€ im Monat ist mir aktuell zu teuer.' Was ist die stärkste psychologische Antwort?",
+          options: [
+            "'Ich verstehe das. Wenn du möchtest, kann ich dir einen 10% Rabatt-Code besorgen.'",
+            "'30€ ist ein einziger dummer Stop-Loss-Hit bei einem Rache-Trade am Wochenende. Das Tool verhindert genau das. Aber hey, trade weiter blind, wenn dir das lieber ist.'",
+            "'Rechne mal nach: Wenn du jeden Tag nur 5€ Gewinn machst, hast du die 30€ schnell wieder drin.'",
+            "'Okay, melde dich einfach, wenn du wieder mehr Budget hast.'",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Was ist das Geheimnis eines viralen 'Faceless' TikTok Videos für KR1PTX?",
+          options: [
+            "Ein extrem detailliertes Voice-Over, das VSA von A bis Z erklärt.",
+            "Dein Gesicht in perfekter Beleuchtung, um Trust aufzubauen.",
+            "Ein starker Hook in den ersten 2 Sekunden, ein KI-Confidence-Screenshot und eine klare 'Us vs. Them' (Retail vs. Wale) Message.",
+            "Tägliches Posten von reinen Kurs-Charts ohne Erklärung.",
+          ],
+          ans: 2,
+        },
+        {
+          q: "Ab wie vielen Sales erreichst du den 'Syndicate Boss' Rang und wie hoch ist die Provision?",
+          options: [
+            "Ab 20 Sales (50%)",
+            "Ab 41 Sales (65%)",
+            "Ab 50 Sales (60%)",
+            "Ab 100 Sales (75%)",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Warum nutzen wir den Begriff 'Operator' anstatt 'Kunde'?",
+          options: [
+            "Weil es rechtlich sicherer ist.",
+            "Weil 'Kunde' abwertend klingt.",
+            "Es kreiert einen Kult-Status. Niemand will ein Kunde sein, jeder will Teil einer elitären Einheit sein, die das System schlägt.",
+            "Weil die Software 'Operations' auf der Blockchain ausführt.",
+          ],
+          ans: 2,
+        },
+        {
+          q: "Du hast 0 Sales in deiner ersten Woche. Was ist die korrekte 'Hustler-Reaktion'?",
+          options: [
+            "Du beschwerst dich, dass der Krypto-Markt gerade schlecht läuft und wartest auf einen Bullrun.",
+            "Du fragst den Support, ob dein Affiliate-Link kaputt ist.",
+            "Du analysierst deine Fehler. Anpassung der Video-Hooks, aggressiver in die DMs gehen und aufhören, Ausreden zu suchen.",
+            "Du kaufst dir Fake-Follower, damit dein Profil seriöser wirkt.",
+          ],
+          ans: 2,
+        },
+        {
+          q: "Jemand kommentiert unter deinem Video: 'Alles Scam! Niemand macht mit Trading-Tools Gewinn!' Deine Reaktion?",
+          options: [
+            "Den Kommentar sofort löschen, damit ihn niemand anderes sieht.",
+            "Ihn sachlich mit Links zu Studien über VSA widerlegen.",
+            "Gar nicht antworten, Hater sind Zeitverschwendung.",
+            "'Bro, du zahlst in SOL, es gibt keine Abofalle. Wenn du lieber weiter dein Geld an Binance spendest, mach das. Die Operator im Discord drucken derweil.'",
+          ],
+          ans: 3,
+        },
+        {
+          q: "Warum geben wir dir bis zu 65% Provision als Syndicate Boss?",
+          options: [
+            "Weil unser Produkt eigentlich keinen Wert hat.",
+            "Weil wir an dich denken! Wir schätzen deine Arbeit und belohnen dich entsprechend. Du bist unser wichtigster Partner.",
+            "Weil du uns die User bringst, die wir sonst nicht erreichen würden.",
+            "Weil es ein Bug im System ist.",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Welche Emotion triggert bei Tradern die schnellste Kaufentscheidung?",
+          options: [
+            "Die Hoffnung auf langsamen, stetigen Reichtum.",
+            "Das Verständnis für komplexe Mathematik.",
+            "Schmerzvermeidung (Angst vor dem nächsten Verlust) gepaart mit Rachegefühlen gegenüber dem Markt.",
+            "Die Freude, einer Community beizutreten.",
+          ],
+          ans: 2,
+        },
+        {
+          q: "Wie sieht die perfekte Twitter (X) 'Sniper' Strategie aus?",
+          options: [
+            "Unter jeden Post von Elon Musk den KR1PTX Link posten.",
+            "Unter Posts von Leuten, die gerade liquidiert wurden, ehrliches Beileid bekunden und subtil erwähnen, dass KR1PTX solche Sweeps vorher erkennt.",
+            "Täglich 10 Tweets mit dem Affiliate-Link und vielen Hashtags posten.",
+            "Sich als offizieller KR1PTX Support ausgeben.",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Wann genau wird dir dein Affiliate-Guthaben im System gutgeschrieben?",
+          options: [
+            "Sobald der User sich registriert hat.",
+            "Genau in dem Moment, wenn die Solana-Zahlung in der Blockchain bestätigt und der User auf 'paid' gesetzt wurde.",
+            "Immer am 1. des Monats durch den Admin.",
+            "Nachdem der User seinen ersten profitablen Trade gemacht hat.",
+          ],
+          ans: 1,
+        },
+        {
+          q: "Was ist das ultimative Endziel eines KR1PTX Affiliates?",
+          options: [
+            "Einen Sale machen, um sich ein neues Spiel zu kaufen.",
+            "So viele Klicks wie möglich sammeln.",
+            "Sich einen massiven, monatlich wiederkehrenden Cashflow aufzubauen, indem man eine Armee von informierten Tradern erschafft.",
+            "Selbst der beste Trader der Welt zu werden.",
+          ],
+          ans: 2,
+        },
+      ];
+
+      // ==========================================
+      // DIE LEKTIONEN
+      // ==========================================
+      const lessons = [
+        {
+          id: "welcome",
+          title: "1. Willkommen im Syndicate",
+          content: `
+            <h1>Willkommen in der Elite.</h1>
+            <p>Wenn du das hier liest, bist du nicht mehr nur ein Trader. Du bist ein <strong>Operator</strong>.</p>
+            <p>Wir haben KR1PTX nicht für die breite Masse gebaut. Die breite Masse verliert Geld. 95% der Retail-Trader verbrennen ihr Kapital, weil sie blind nach bunten Linien, Emotionen und YouTuber-Hype traden. Sie sind reines Kanonenfutter für das Smart Money (die Wale).</p>
+            <p>Wir verkaufen keine nutzlosen Signale. Wir verkaufen die "rote Pille". Ein KI-gestütztes Dashboard, das genau dieses Smart Money trackt. Liquiditäts-Sweeps, VSA-Volumenanalyse und ein knallhartes, mathematisches Risiko-Management.</p>
+            
+            <h2>Die unfaire Mission</h2>
+            <p>Du bist ab heute Teil eines Millionen-Projekts. Wir wachsen nicht durch klassische Werbung. Wir wachsen durch ein elitäres Netzwerk aus Partnern – durch dich.</p>
+            <p>Du bringst den blutenden Tradern die Lösung für ihre ewigen Verluste, und das System belohnt dich fürstlich. Es gibt kein Cap. Kein Limit. Wenn du hungrig bist, kannst du dir hier ein Gehalt aufbauen, für das andere 40 Stunden im Büro sitzen.</p>
+            
+            <div class="pro-tipp">
+              <h3>💡 PROFI-TIPP: Vom Verkäufer zum Selektor</h3>
+              <p>Höre sofort auf, Leuten das System "verkaufen" zu wollen. Du bist kein Staubsaugervertreter. Du hast den heiligen Gral für Trader. Dein Mindset muss sein: <em>"Ich habe hier die Lösung. Wenn du sie nicht willst, blute weiter. Der Nächste bitte."</em> Dieses 'Take-Away'-Mindset spüren die Leute. Es erzeugt massives Vertrauen und FOMO.</p>
+            </div>
+          `,
+        },
+        {
+          id: "ranks",
+          title: "2. Das Rang-System (Bis zu 65%!)",
+          content: `
+            <h1>Die Mathematik des passiven Reichtums</h1>
+            <p>Wir belohnen Hustler extrem. Wer Leistung bringt, steigt im Rang auf und verdient prozentual an JEDEM Sale deutlich mehr. Es ist ein Game: Je aggressiver du vermarktest, desto exponentieller steigt dein Cashflow.</p>
+            
+            <div class="tier-grid">
+              <div class="tier-box">
+                <div class="tier-title">BRONZE OPERATOR</div>
+                <div class="tier-percent" style="color:#cd7f32">30%</div>
+                <div class="tier-desc">1 - 10 Sales im Monat<br>(~9,00 € pro Sale)</div>
+              </div>
+              <div class="tier-box">
+                <div class="tier-title">ELITE PARTNER</div>
+                <div class="tier-percent" style="color:#c0c0c0">40%</div>
+                <div class="tier-desc">11 - 40 Sales im Monat<br>(~12,00 € pro Sale)</div>
+              </div>
+              <div class="tier-box gold">
+                <div class="tier-title">SYNDICATE BOSS</div>
+                <div class="tier-percent">65%</div>
+                <div class="tier-desc">41+ Sales im Monat<br>(~19,50 € pro Sale!)</div>
+              </div>
+            </div>
+
+            <h2>Warum wir das tun?</h2>
+            <p>Warum geben wir dir bis zu 65% unseres eigenen Umsatzes ab? <strong>Weil wir an dich denken! Wir schätzen deine Arbeit extrem und belohnen dich entsprechend.</strong> Wenn du wächst, wachsen wir. Du bist kein Mitarbeiter, du bist ein echter Partner in diesem Imperium.</p>
+
+            <div class="pro-tipp">
+              <h3>💡 PROFI-TIPP: Der Compounding Effect</h3>
+              <p>Fokussiere dich nicht auf den ersten Sale. Fokussiere dich auf den Prozess. Wenn du jeden Tag 2 Stunden an deinem KR1PTX-Business arbeitest, wirst du im ersten Monat vielleicht 10 Sales machen. Im zweiten Monat baust du auf dem Vertrauen auf und machst 30. Im dritten Monat triffst du den Algorithmus und machst 150 Sales. Bleib beständig.</p>
+            </div>
+          `,
+        },
+        {
+          id: "tactics1",
+          title: "3. Taktik: TikTok & Shorts (Faceless)",
+          content: `
+            <h1>Die "Faceless" Algorithmus Maschine</h1>
+            <p>TikTok, YouTube Shorts und Instagram Reels sind die absoluten Traffic-Maschinen. Du musst dafür nicht dein Gesicht zeigen. Krypto-Content geht extrem schnell viral, wenn er die Emotionen anspricht (Gier oder Angst).</p>
+            
+            <h2>Der perfekte 4-Schritte Algorithmus:</h2>
+            <ul>
+              <li><strong>Schritt 1 (Der Hook):</strong> Fessle sie in Sekunde 1. Text im Video: <em>"Warum dein Krypto-Portfolio heute wieder blutet..."</em> oder <em>"Wie die Wale dich genau jetzt liquidieren."</em></li>
+              <li><strong>Schritt 2 (Das Visual):</strong> Nimm den KR1PTX Bildschirm auf. Zeige, wie das Tool eine "90% Confidence" Warnung kurz vor einem fetten roten Drop anzeigt. Zeig die Matrix.</li>
+              <li><strong>Schritt 3 (Audio):</strong> Nutze düstere, spannende Hintergrundmusik (Phonk, Dark Synthwave, Interstellar Theme). Kein langes Gerede. Nutze KI-Stimmen (ElevenLabs) für dramatische Erklärungen.</li>
+              <li><strong>Schritt 4 (CTA):</strong> "Hör auf zu raten. KI-Radar in der Bio." -> <strong>Dein Affiliate-Link.</strong></li>
+            </ul>
+
+            <div class="pro-tipp">
+              <h3>💡 PROFI-TIPP: Die "Engagement Bait" Strategie</h3>
+              <p>Mache in deinem Video absichtlich eine kontroverse Aussage wie: "Charttechnik ist tot. Nur Liquidität zählt." Die Kommentare werden explodieren, weil selbsternannte Experten dir widersprechen wollen. Je mehr sie diskutieren, desto öfter pusht TikTok dein Video. Mehr Views = Mehr Link-Klicks = Mehr Sales.</p>
+            </div>
+          `,
+        },
+        {
+          id: "tactics2",
+          title: "4. Taktik: Die Sniper-Methode (DMs)",
+          content: `
+            <h1>Telegram & Discord Infiltration</h1>
+            <p>Das Internet ist voll mit Krypto-Gruppen, in denen Retail-Trader weinen, weil sie gerade wieder von einer roten Kerze ausgestoppt wurden. Sie haben Schmerz, du hast das Schmerzmittel.</p>
+            
+            <h2>Die "Retter"-Taktik:</h2>
+            <p>Tritt Gruppen wie "Krypto DACH", "Signal Groups" oder Shitcoin-Discords bei. Gehe <strong>NICHT</strong> in den Hauptchat und spamme deinen Link. Du fliegst sofort raus und verbrennst Leads.</p>
+            <p>Schreibe die Leute per <strong>Direktnachricht (DM)</strong> an, die im Hauptchat Verluste beklagen. Zeig Empathie, dann präsentiere die Waffe.</p>
+            
+            <div class="copy-box">
+              <strong>Die perfekte DM-Eröffnung:</strong><br><br>
+              "Hey Bro, hab deinen Post in der Gruppe gesehen. Wurdest auch bei BTC ausgestoppt? Richtig asozial gerade, die Wale fischen alle Stops, oder?"<br><br>
+              <em>(Warte auf seine Antwort. Er wird zu 100% zustimmen und sich aufregen.)</em><br><br>
+              "Ja man, fühl ich zu 100%. Hab früher auch immer so geblutet. Hab dann aufgehört normale Ausbrüche zu traden und nutze jetzt das KR1PTX Liquiditäts-Radar. Das zeigt dir genau, wann die Big Boys fischen gehen. Hat mich diese Woche 3x vor dem Liquidierungs-Tod gerettet. Falls du dir das mal anschauen willst: [Dein Link]"
+            </div>
+
+            <div class="pro-tipp">
+              <h3>💡 PROFI-TIPP: Die Voice-Message Waffe</h3>
+              <p>Nachdem er geantwortet hat, schick ihm eine 10-sekündige Sprachnachricht statt Text. "Ja bro wie gesagt, lass den Kopf nicht hängen. Guck dir das Tool mal an, hat mein Trading komplett gedreht." Eine echte menschliche Stimme baut in 10 Sekunden mehr Trust auf als 100 kopierte Textnachrichten. Die Conversion-Rate verdreifacht sich!</p>
+            </div>
+          `,
+        },
+        {
+          id: "scripts",
+          title: "5. Objection Handling (Einwände zerstören)",
+          content: `
+            <h1>Einwände zerstören & DMs closen</h1>
+            <p>Leute sind im Krypto-Space extrem skeptisch. Das ist gut. Wenn du ihre Skepsis logisch zerstörst, kaufen sie sofort, weil sie wissen, dass du kein 0815-Scammer bist.</p>
+            
+            <h2>Einwand 1: "Ist das wieder so ein Scam?"</h2>
+            <p><strong>Deine Antwort:</strong> "Bro, du zahlst per Krypto (Solana), es gibt keine versteckte Kreditkarten-Abofalle. Du buchst 1 Monat. Wenn das System dir in Woche 1 nicht den Arsch rettet, kaufst du es halt im nächsten Monat nicht mehr. Dein maximales Risiko sind 30 Tacken. Deine Upside? Dass du endlich aufhörst, täglich Geld an Binance zu spenden."</p>
+
+            <h2>Einwand 2: "30 Euro im Monat ist mir zu teuer."</h2>
+            <p><strong>Deine Antwort:</strong> "30€ ist ein einziger dummer Stop-Loss-Hit bei einem Rache-Trade am Samstagabend. Das Tool verhindert genau diese Trades durch den Dead-Zone-Filter. Es macht sich am ersten Tag bezahlt. Aber hey, trade weiter blind, wenn dir das lieber ist."</p>
+
+            <h2>Einwand 3: "Ich habe kein Solana (SOL)."</h2>
+            <p><strong>Deine Antwort:</strong> "Du bist Krypto-Trader und hast keine 30€ in SOL auf Binance oder Phantom liegen? Swap einfach kurz USDT in SOL. Dauert 2 Sekunden. Das System läuft komplett Web3, deshalb ist es so schnell."</p>
+
+            <div class="pro-tipp">
+              <h3>💡 PROFI-TIPP: Die "Pull-Away" Technik</h3>
+              <p>Wenn ein Kunde nervt oder zu viele Ausreden sucht, zieh das Angebot zurück. Sag: <em>"Weißt du was? Ich glaube, das System ist aktuell noch nichts für dich. Lerne erstmal noch ein bisschen die Grundlagen, bevor du KI-Tools nutzt."</em> Der Mensch will immer das, was er nicht haben kann. Er wird dir plötzlich beweisen wollen, dass er bereit ist, und kaufen.</p>
+            </div>
+          `,
+        },
+        {
+          id: "exam",
+          title: "6. DIE OPERATOR-PRÜFUNG",
+          isQuiz: true,
+        },
+      ];
+
+      // ==========================================
+      // LOGIK FÜR DIE SEITE & QUIZ
+      // ==========================================
+      const navContainer = document.getElementById("lessonNav");
+      const contentContainer = document.getElementById("lessonContent");
+      let selectedAnswers = new Array(15).fill(null);
+
+      function loadLesson(index) {
+        document.querySelectorAll(".lesson-btn").forEach((btn, i) => {
+          btn.classList.toggle("active", i === index);
+        });
+
+        const lesson = lessons[index];
+
+        if (lesson.isQuiz) {
+          renderQuiz();
+        } else {
+          // Render Content + NEXT BUTTON
+          let htmlContent = lesson.content;
+
+          // Füge "VERSTANDEN, WEITER" Button hinzu, wenn es nicht die Prüfung ist
+          if (index < lessons.length - 1) {
+            htmlContent += `
+                    <div style="margin-top: 50px; text-align: right; border-top: 1px solid var(--border); padding-top: 25px;">
+                        <button class="btn-evaluate" style="width: auto; padding: 15px 35px; font-size: 14px;" onclick="loadLesson(${
+                          index + 1
+                        })">VERSTANDEN, WEITER ➔</button>
+                    </div>
+                `;
+          }
+          contentContainer.innerHTML = htmlContent;
+        }
+
+        // Scroll nach oben bei Lektionswechsel
+        if (window.innerWidth <= 900) {
+          window.scrollTo({
+            top: contentContainer.offsetTop - 80,
+            behavior: "smooth",
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function renderQuiz() {
+        selectedAnswers = new Array(quizQuestions.length).fill(null);
+        let html = `
+            <h1>Die finale Operator-Prüfung</h1>
+            <p style="margin-bottom: 30px; font-size: 16px;">Du hast die Taktiken studiert. Jetzt beweise, dass du das Zeug zum Syndicate Boss hast. 15 knallharte psychologische Fragen. Kein Zurück. Bist du bereit?</p>
+            <div id="quizForm">
+        `;
+
+        quizQuestions.forEach((q, i) => {
+          html += `
+                <div class="quiz-question" id="qBox-${i}">
+                    <div class="quiz-title">${i + 1}. ${q.q}</div>
+            `;
+          q.options.forEach((opt, optIndex) => {
+            html += `
+                    <label class="quiz-option" id="lbl-${i}-${optIndex}">
+                        <input type="radio" name="q${i}" value="${optIndex}" onclick="selectOption(${i}, ${optIndex})">
+                        ${opt}
+                    </label>
+                `;
+          });
+          html += `</div>`;
+        });
+
+        html += `
+            <button class="btn-evaluate" onclick="evaluateQuiz()">PRÜFUNG AUSWERTEN</button>
+            <div class="quiz-result-box" id="resultBox">
+                <div class="result-score" id="resScore">0/15</div>
+                <div class="result-title" id="resTitle">--</div>
+                <p id="resText" style="color:#ccc; font-size:15px; line-height: 1.6;"></p>
+                <button class="btn-back" style="margin-top:25px; font-size:14px; padding:12px 25px;" onclick="loadLesson(0)">ZURÜCK ZUM START</button>
+            </div>
+            </div>
+        `;
+        contentContainer.innerHTML = html;
+      }
+
+      window.selectOption = function (qIndex, optIndex) {
+        selectedAnswers[qIndex] = optIndex;
+        for (let j = 0; j < 4; j++) {
+          const lbl = document.getElementById(`lbl-${qIndex}-${j}`);
+          if (lbl) lbl.classList.remove("selected");
+        }
+        document
+          .getElementById(`lbl-${qIndex}-${optIndex}`)
+          .classList.add("selected");
+      };
+
+      window.evaluateQuiz = function () {
+        if (selectedAnswers.includes(null)) {
+          alert("Du musst alle 15 Fragen beantworten, Operator!");
+          return;
+        }
+
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          const userAns = selectedAnswers[i];
+          const correctAns = q.ans;
+
+          for (let j = 0; j < 4; j++) {
+            const lbl = document.getElementById(`lbl-${i}-${j}`);
+            lbl.style.pointerEvents = "none";
+            lbl.classList.remove("selected");
+
+            if (j === correctAns) {
+              lbl.classList.add("correct");
+            } else if (j === userAns && userAns !== correctAns) {
+              lbl.classList.add("wrong");
+            }
+          }
+
+          if (userAns === correctAns) score++;
+        });
+
+        const resBox = document.getElementById("resultBox");
+        const resScore = document.getElementById("resScore");
+        const resTitle = document.getElementById("resTitle");
+        const resText = document.getElementById("resText");
+
+        resBox.style.display = "block";
+        resScore.textContent = `${score} / 15`;
+
+        if (score >= 13) {
+          resBox.style.borderColor = "var(--accent)";
+          resTitle.textContent = "SYNDICATE BOSS LEVEL 🔥";
+          resTitle.style.color = "var(--accent)";
+          resText.innerHTML =
+            "Überragend! Du hast das System und die Psychologie der Trader zu 100% verstanden. Du weißt, wie man Einwände rasiert und Leute triggert. <strong>Hol dir deinen Link aus dem Dashboard und fang an, Cash zu drucken!</strong>";
+        } else if (score >= 9) {
+          resBox.style.borderColor = "var(--good)";
+          resTitle.textContent = "ELITE PARTNER POTENZIAL ⚡";
+          resTitle.style.color = "var(--good)";
+          resText.innerHTML =
+            "Gute Arbeit, aber du lässt dich noch zu oft von Emotionen oder weichen Ausreden der Kunden leiten. Schau dir die Lektionen über Taktiken und Einwände nochmal genau an. Du bist auf einem guten Weg!";
+        } else {
+          resBox.style.borderColor = "var(--bad)";
+          resTitle.textContent = "RETAIL TRADER LEVEL (DURCHGEFALLEN) ❌";
+          resTitle.style.color = "var(--bad)";
+          resText.innerHTML =
+            "Das war nichts. Mit diesem Mindset verkaufst du gar nichts. Du denkst noch wie die Masse und fällst auf die gleichen Fehler rein. Lies die komplette Academy von vorne bis hinten durch, bevor du deinen Link überhaupt anfasst.";
+        }
+
+        setTimeout(() => {
+          window.scrollTo({ top: resBox.offsetTop + 100, behavior: "smooth" });
+        }, 300);
+      };
+
+      // Sidebar Buttons generieren
+      lessons.forEach((lesson, index) => {
+        const btn = document.createElement("button");
+        btn.className = "lesson-btn";
+        btn.textContent = lesson.title;
+        btn.onclick = () => loadLesson(index);
+        navContainer.appendChild(btn);
+      });
+
+      // Erste Lektion beim Start laden
+      loadLesson(0);
+    </script>
+  </body>
+</html>
